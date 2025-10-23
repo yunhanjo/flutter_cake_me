@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_cake_me/app/main_scaffold.dart';
 import 'login.dart';
+import 'dart:async';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -13,6 +16,7 @@ class _SplashPageState extends State<SplashPage>
   late final AnimationController _c;
   late final Animation<double> _fade;
   late final Animation<Offset> _slide;
+  Timer? _timer;
 
   @override
   void initState() {
@@ -26,19 +30,25 @@ class _SplashPageState extends State<SplashPage>
       begin: const Offset(0, .2),
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _c, curve: Curves.easeOutCubic));
+
     _c.forward();
 
-    Future.delayed(const Duration(milliseconds: 1400), () {
-      if (!mounted) return;
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const LoginPage()),
-      );
+    // 첫 프레임 이후에 타이머/네비게이션 시작 (중요)
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _timer = Timer(const Duration(milliseconds: 1400), () {
+        if (!mounted) return;
+        final user = FirebaseAuth.instance.currentUser;
+        final next = (user != null) ? const MainScaffold() : const LoginPage();
+        Navigator.of(
+          context,
+        ).pushReplacement(MaterialPageRoute(builder: (_) => next));
+      });
     });
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
     _c.dispose();
     super.dispose();
   }
@@ -52,30 +62,20 @@ class _SplashPageState extends State<SplashPage>
             opacity: _fade,
             child: SlideTransition(
               position: _slide,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'Cake, me!',
-                    style: TextStyle(
-                      fontSize: 35,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFFFF9494),
-                      shadows: [
-                        Shadow(
-                          offset: Offset(2, 2), // x, y 방향 위치
-                          blurRadius: 4.0, // 번짐 정도
-                          color: const Color.fromARGB(
-                            66,
-                            205,
-                            205,
-                            205,
-                          ), // 그림자 색상
-                        ),
-                      ],
+              child: const Text(
+                'Cake, me!',
+                style: TextStyle(
+                  fontSize: 35,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFFFF9494),
+                  shadows: [
+                    Shadow(
+                      offset: Offset(2, 2),
+                      blurRadius: 4.0,
+                      color: Color.fromARGB(66, 205, 205, 205),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

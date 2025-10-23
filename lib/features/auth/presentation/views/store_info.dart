@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_cake_me/core/theme.dart';
+import 'package:flutter_cake_me/app/theme.dart';
 
 class StoreInfoPage extends StatelessWidget {
   const StoreInfoPage({super.key});

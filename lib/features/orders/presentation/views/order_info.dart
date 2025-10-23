@@ -1,13 +1,15 @@
 // lib/features/orders/presentation/views/order_info.dart
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_cake_me/features/orders/presentation/viewmodels/reserve.dart';
 
 class OrderInfoPage extends StatelessWidget {
-  const OrderInfoPage({super.key});
+  final Reserve reserve;
+  const OrderInfoPage({super.key, required this.reserve});
 
   @override
   Widget build(BuildContext context) {
-    final data = _mockDetail;
+    final data = reserve;
     final pickup = DateFormat(
       'M월 d일 (E)  HH:mm',
       'ko_KR',
@@ -16,12 +18,7 @@ class OrderInfoPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('${data.customer}님의 예약 정보'),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.open_in_new),
-          ), // 카카오 채널 이동 같은 버튼
-        ],
+        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.edit))],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
@@ -30,25 +27,32 @@ class OrderInfoPage extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             child: AspectRatio(
               aspectRatio: 16 / 10,
-              child: Image.network(data.image, fit: BoxFit.cover),
+              child: Image.asset(
+                data.thumbUrl,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  color: const Color(0xFFF7EEDB), // 아이보리 톤
+                  alignment: Alignment.center,
+                  child: const Text('🍰', style: TextStyle(fontSize: 28)),
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 16),
-          _SectionHeader('예약 정보'),
+          _SectionHeader('주문자 정보'),
           const SizedBox(height: 8),
           _InfoRow('이름', data.customer),
-          _InfoRow('번호', data.phoneMasked),
-          _InfoRow('가격', NumberFormat('#,### 원').format(data.price)),
-          _InfoRow('날짜', pickup.split('  ')[0]),
-          _InfoRow('시간', pickup.split('  ')[1]),
+          _InfoRow('전화번호', data.phone),
+          _InfoRow('픽업정보', pickup.split('  ')[0]),
+          _InfoRow('결제금액', NumberFormat('#,###원').format(data.price)),
           const SizedBox(height: 12),
-          _SectionHeader('기타 주문서 정보'),
+          _SectionHeader('케이크 정보'),
           const SizedBox(height: 8),
           _InfoRow('사이즈', data.size),
-          _InfoRow('케이크 맛', data.flavor),
+          _InfoRow('맛', data.flavor),
           _InfoRow('디자인', data.design),
           _InfoRow('문구', data.lettering),
-          _InfoRow('메모', data.notes),
+          _InfoRow('요청사항', data.notes),
         ],
       ),
     );
@@ -102,41 +106,25 @@ class _InfoRow extends StatelessWidget {
   }
 }
 
-/// --------------- mock ----------------
-final _mockDetail = _OrderDetail(
-  customer: '김똑똑',
-  phoneMasked: '010-****-1234',
-  price: 25000,
-  pickupAt: DateTime.now().add(const Duration(days: 1, hours: 3)),
-  image: 'https://images.unsplash.com/photo-1546549039-5f5f04b2f5f2?q=80&w=900',
-  size: '1호',
-  flavor: '바닐라(기본)',
-  design: '사진합성',
-  lettering: 'happy/ birthday / girl',
-  notes: '촛불 1개 / 상자포장',
-);
-
-class _OrderDetail {
-  final String customer,
-      phoneMasked,
-      image,
-      size,
-      flavor,
-      design,
-      lettering,
-      notes;
-  final int price;
+class _Reserve {
+  final String customer;
+  final String phone;
   final DateTime pickupAt;
-  _OrderDetail({
-    required this.customer,
-    required this.phoneMasked,
-    required this.price,
-    required this.pickupAt,
-    required this.image,
-    required this.size,
-    required this.flavor,
-    required this.design,
-    required this.lettering,
-    required this.notes,
+  final int price;
+  final String thumbUrl;
+  final String size;
+  final String flavor;
+  final String design = '사진 참고';
+  final String lettering = 'Happy Birthday!';
+  final String notes = '하트초 1개';
+
+  _Reserve(
+    this.customer,
+    this.phone,
+    this.pickupAt,
+    this.price, {
+    this.thumbUrl = 'assets/images/cake1.jpeg',
+    this.size = '1호',
+    this.flavor = '바닐라',
   });
 }

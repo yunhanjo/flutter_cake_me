@@ -1,22 +1,37 @@
 plugins {
     id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("com.google.gms.google-services")
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+dependencies {
+  // Firebase BoM (버전 관리 통합)
+    implementation(platform("com.google.firebase:firebase-bom:34.3.0"))
+
+    // Firebase Core
+    implementation("com.google.firebase:firebase-analytics")
+
+    // Firebase Auth (전화번호 로그인 포함)
+    implementation("com.google.firebase:firebase-auth")
+}
+kotlin {
+    jvmToolchain(17)
+}
 android {
     namespace = "com.example.flutter_cake_me"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+        jvmTarget = "17"
     }
 
     defaultConfig {

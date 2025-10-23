@@ -9,7 +9,7 @@ class OrderPage extends StatefulWidget {
 }
 
 class _OrderPageState extends State<OrderPage> with TickerProviderStateMixin {
-  final List<String> _tabs = const ['전체', '확정대기', '결제대기', '채팅', '완료'];
+  final List<String> _tabs = const ['전체', '확정대기', '결제대기', '완료'];
 
   late final TabController _tab;
 
@@ -29,14 +29,13 @@ class _OrderPageState extends State<OrderPage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('접수 중 예약'),
+        title: const Text('주문 목록'),
         bottom: TabBar(
           controller: _tab,
           isScrollable: true,
           tabs: [for (final t in _tabs) Tab(text: t)],
         ),
       ),
-      bottomNavigationBar: const _BottomBar(currentIndex: 1),
       body: SafeArea(
         child: TabBarView(
           controller: _tab,
@@ -72,7 +71,7 @@ class _OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final when = DateFormat('M/d(E) HH:mm', 'ko_KR').format(data.pickupAt);
+    final when = DateFormat('M/d(E) HH:mm').format(data.pickupAt);
     final price = NumberFormat('#,###원').format(data.price);
     return Container(
       decoration: BoxDecoration(
@@ -93,7 +92,7 @@ class _OrderCard extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: Image.network(
+                  child: Image.asset(
                     data.thumbUrl,
                     width: 64,
                     height: 64,
@@ -108,24 +107,17 @@ class _OrderCard extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            '내일 20:00 ',
+                            '13:00 10/23/목',
                             style: TextStyle(
                               color: Colors.grey.shade700,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          _StateTag(data.tag),
-                          const Spacer(),
-                          Icon(
-                            Icons.bookmark_border,
-                            size: 18,
-                            color: Colors.grey.shade600,
-                          ),
                         ],
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '${data.customer}  ${data.memo}',
+                        '김똑똑 010-1234-5678',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -133,7 +125,7 @@ class _OrderCard extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            when,
+                            '1호 생딸기',
                             style: TextStyle(color: Colors.grey.shade600),
                           ),
                           const Spacer(),
@@ -145,11 +137,6 @@ class _OrderCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                ),
-                const SizedBox(width: 8),
-                const Icon(
-                  Icons.check_box_outline_blank,
-                  color: Colors.black38,
                 ),
               ],
             ),
@@ -180,37 +167,6 @@ class _StateTag extends StatelessWidget {
   }
 }
 
-class _BottomBar extends StatelessWidget {
-  const _BottomBar({required this.currentIndex});
-  final int currentIndex;
-  @override
-  Widget build(BuildContext context) {
-    return NavigationBar(
-      selectedIndex: currentIndex,
-      onDestinationSelected: (_) {},
-      destinations: const [
-        NavigationDestination(
-          icon: Icon(Icons.event_note_outlined),
-          label: '예약관리',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.receipt_long_outlined),
-          label: '주문대기',
-        ),
-        NavigationDestination(icon: Icon(Icons.forum_outlined), label: '커뮤니티'),
-        NavigationDestination(
-          icon: Icon(Icons.bar_chart_outlined),
-          label: '매출현황',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.store_mall_directory_outlined),
-          label: '매장정보',
-        ),
-      ],
-    );
-  }
-}
-
 /// --------------- mock ----------------
 class _Order {
   final String customer, memo, tag, thumbUrl;
@@ -231,7 +187,7 @@ final _mockOrders = [
     '김똑똑',
     '확정 가격 52,000원',
     '확정대기',
-    'https://images.unsplash.com/photo-1541976076758-347942db1973?q=80&w=300',
+    'assets/images/cake1.jpeg',
     52000,
     DateTime.now(),
   ),
@@ -239,7 +195,7 @@ final _mockOrders = [
     '김상용',
     '채팅 중',
     '채팅',
-    'https://images.unsplash.com/photo-1541959835305-66a8627cfa70?q=80&w=300',
+    'assets/images/cake2.jpeg',
     23000,
     DateTime.now(),
   ),
@@ -247,7 +203,7 @@ final _mockOrders = [
     '이윤호',
     '예상 가격 41,000원~',
     '견적',
-    'https://images.unsplash.com/photo-1546549039-5f5f04b2f5f2?q=80&w=300',
+    'assets/images/cake3.jpeg',
     41000,
     DateTime.now(),
   ),

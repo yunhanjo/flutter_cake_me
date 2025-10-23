@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "901918766148",
+    "project_id": "flutter-cake-me",
+    "storage_bucket": "flutter-cake-me.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901918766148:android:e3c5f4e7cf78e38e753811",
+        "android_client_info": {
+          "package_name": "com.example.flutter_cake_me"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCazkmMq00zIbymrnhM1HylVuW4SY2l_wM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
